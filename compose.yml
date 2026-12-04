@@ -1,0 +1,42 @@
+services:
+  web:
+    image: python-playground-web:20261204
+    container_name: python-playground-web-1
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - python_playground_data:/data
+    mem_limit: 192m
+    cpus: 0.5
+    pids_limit: 64
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8000/health"]
+      interval: 60s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=demand-monitor_web"
+      - "traefik.http.routers.python-playground.rule=Host(`python-lab.ceri.link`)"
+      - "traefik.http.routers.python-playground.entrypoints=websecure"
+      - "traefik.http.routers.python-playground.tls=true"
+      - "traefik.http.routers.python-playground.tls.certresolver=myresolver"
+      - "traefik.http.services.python-playground.loadbalancer.server.port=8000"
+    networks:
+      - web
+
+volumes:
+  python_playground_data:
+
+networks:
+  web:
+    external: true
+    name: demand-monitor_web

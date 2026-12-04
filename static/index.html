@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Python 3.12 Playground</title>
+    <link rel="stylesheet" href="/static/app.css?v=1">
+    <script src="/static/app.js?v=1" defer></script>
+</head>
+<body>
+    <div class="shell">
+        <header class="topbar">
+            <div class="brand-group">
+                <button class="icon-btn mobile-only" id="toggle-sidebar" type="button" aria-label="単元メニューを開く">☰</button>
+                <div class="brand">
+                    <span class="brand-badge" aria-hidden="true">Py</span>
+                    <div>
+                        <strong>Python 3.12 Playground</strong>
+                        <small>pandas · matplotlib · openpyxl · pytest</small>
+                    </div>
+                </div>
+            </div>
+            <div class="toolbar">
+                <a class="btn" id="btn-back-course" href="https://moodle.ceri.link/course/view.php?id=6" title="Moodle の Python コースへ戻る">← 教材へ戻る</a>
+                <span class="mode-pill" id="mode-pill">読み込み中…</span>
+                <button class="btn primary" id="btn-run-all" type="button" title="上からすべてのコードセルを実行">▶ すべて実行</button>
+                <button class="btn" id="btn-download" type="button" title="現在のNotebookを .ipynb で保存">IPYNB保存</button>
+                <button class="btn" id="btn-reset" type="button" title="この単元を初期状態に戻す">リセット</button>
+            </div>
+        </header>
+
+        <div class="workspace">
+            <aside class="sidebar" id="sidebar" aria-label="単元一覧">
+                <div class="sidebar-head">
+                    <div class="lang-switch" role="group" aria-label="Language">
+                        <button type="button" class="lang-btn active" data-lang="ja">日本語</button>
+                        <button type="button" class="lang-btn" data-lang="en">English</button>
+                    </div>
+                    <input type="search" id="lesson-filter" placeholder="単元を検索…" autocomplete="off" aria-label="単元を検索">
+                </div>
+                <nav class="lesson-list" id="lesson-list"></nav>
+            </aside>
+
+            <main class="notebook-pane" id="notebook-pane">
+                <div class="notebook-bar">
+                    <div class="notebook-meta">
+                        <span id="current-lesson-label">読み込み中…</span>
+                        <span class="save-indicator" id="save-indicator"></span>
+                    </div>
+                    <div class="notebook-bar-right">
+                        <span class="run-status" id="run-status">待機中</span>
+                        <button class="btn tiny" id="btn-add-cell" type="button">＋ コードセル追加</button>
+                    </div>
+                </div>
+
+                <details class="stdin-panel">
+                    <summary>標準入力 (<code>input()</code> を使う単元用)</summary>
+                    <textarea id="stdin-input" rows="3" placeholder="input() に渡す値を1行ずつ入力…"></textarea>
+                </details>
+
+                <div class="cells-container" id="cells-container"></div>
+            </main>
+        </div>
+    </div>
+</body>
+</html>
